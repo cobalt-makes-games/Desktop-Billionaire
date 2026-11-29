@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://d2owakgygl7hd"]
+
+[ext_resource type="Script" uid="uid://c4eyqmn3lue7k" path="res://scripts/dialog.gd" id="1_h0535"]
+[ext_resource type="Texture2D" uid="uid://e2b6uj501u46" path="res://assets/art/chat_bubble_top.png" id="2_vj3h2"]
+[ext_resource type="Texture2D" uid="uid://fhqvuuiaw7el" path="res://assets/art/chat_bubble_bottom.png" id="3_w2i57"]
+[ext_resource type="FontFile" uid="uid://d2lkthu6jhmr" path="res://assets/fonts/04B_03__.TTF" id="4_vj3h2"]
+
+[node name="ShopkeeperDialog" type="Node2D" unique_id=1588930843]
+z_index = 4
+script = ExtResource("1_h0535")
+
+[node name="back" type="NinePatchRect" parent="." unique_id=1810798058]
+offset_left = -5.0
+offset_top = -6.0
+offset_right = 5.0
+offset_bottom = 6.0
+texture = ExtResource("2_vj3h2")
+region_rect = Rect2(0, 0, 7, 7)
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="bottom" type="TextureRect" parent="." unique_id=805795610]
+offset_left = -2.0
+offset_top = 5.0
+offset_right = 2.0
+offset_bottom = 8.0
+texture = ExtResource("3_w2i57")
+
+[node name="Label" type="Label" parent="." unique_id=172880384]
+offset_left = -0.5
+offset_top = -4.0
+offset_right = 0.5
+offset_bottom = 4.0
+theme_override_colors/font_color = Color(0.113314085, 0.12687492, 0.1322982, 1)
+theme_override_fonts/font = ExtResource("4_vj3h2")
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=867895717]
+zoom = Vector2(16, 16)

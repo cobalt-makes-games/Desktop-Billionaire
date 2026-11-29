@@ -1,3 +1,10 @@
 [gd_scene format=3 uid="uid://x6se3dho2em4"]
 
+[ext_resource type="Script" uid="uid://dxv0u5xhawyxc" path="res://scripts/main.gd" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://dq0e436wml87q" path="res://scenes/shopkeeper.tscn" id="2_0wfyh"]
+
 [node name="Main" type="Node2D" unique_id=603743345]
+script = ExtResource("1_o5qli")
+
+[node name="CharacterBody2D" parent="." unique_id=1348105502 instance=ExtResource("2_0wfyh")]
+position = Vector2(45, 124)
