@@ -106,7 +106,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tipki"]
-height = 36.1
+radius = 16.0
+height = 52.0
 
 [node name="Main" type="Node2D" unique_id=603743345]
 script = ExtResource("1_o5qli")
@@ -117,20 +118,20 @@ offset = Vector2(0, -8)
 zoom = Vector2(5, 5)
 
 [node name="balloon" type="Sprite2D" parent="." unique_id=1715455735]
-position = Vector2(-2.0000002, 18)
+position = Vector2(-2.0000002, 12.000006)
 rotation = 0.34906584
 scale = Vector2(0.6399999, 0.6399999)
 texture = ExtResource("2_jyhfs")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=680896264]
-position = Vector2(0, 11)
+position = Vector2(0, 5.0000057)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_o6xl0")
 animation = &"balloon"
 autoplay = "balloon"
 
 [node name="MoveInterval" type="Timer" parent="." unique_id=895991999]
-wait_time = 5.0
+wait_time = 15.0
 autostart = true
 
 [node name="MoveDuration" type="Timer" parent="." unique_id=1836112599]
@@ -138,22 +139,22 @@ wait_time = 2.0
 one_shot = true
 
 [node name="SpeechInterval" type="Timer" parent="." unique_id=441184922]
-wait_time = 43.0
+wait_time = 23.0
 one_shot = true
 autostart = true
 
 [node name="ShopkeeperDialog" parent="." unique_id=1588930843 instance=ExtResource("4_tefeu")]
 modulate = Color(1, 1, 1, 0)
-position = Vector2(0, -20.000006)
+position = Vector2(0, -26)
 scale = Vector2(0.8, 0.8)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1567489564]
-position = Vector2(0, 11)
+position = Vector2(0, 8)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1419143435]
-visible = false
-position = Vector2(0, 2.95)
+position = Vector2(0, -2.9999998)
 shape = SubResource("CapsuleShape2D_tipki")
 
 [connection signal="timeout" from="MoveInterval" to="." method="_on_move_interval_timeout"]
 [connection signal="timeout" from="SpeechInterval" to="." method="_on_speech_interval_timeout"]
+[connection signal="input_event" from="Area2D" to="." method="_on_area_input"]
