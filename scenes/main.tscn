@@ -112,6 +112,7 @@ height = 36.1
 script = ExtResource("1_o5qli")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=885151881]
+position = Vector2(0, -20)
 offset = Vector2(0, -8)
 zoom = Vector2(5, 5)
 
@@ -129,7 +130,7 @@ animation = &"balloon"
 autoplay = "balloon"
 
 [node name="MoveInterval" type="Timer" parent="." unique_id=895991999]
-wait_time = 20.0
+wait_time = 5.0
 autostart = true
 
 [node name="MoveDuration" type="Timer" parent="." unique_id=1836112599]
