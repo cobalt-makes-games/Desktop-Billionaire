@@ -12,8 +12,35 @@ var swivel_timer = 0
 const speech_lines = [
 	"What a great day!",
 	"Isn't the weather great?",
-	"",
-	""
+	"I love lobbying!",
+	"I don't pay taxes",
+	"I hate the environment!",
+	"*rich laugh*",
+	"I just bought Turkmenistan",
+	"Thanks for all of your data!",
+	"Ew, all I see is poor people",
+	"My nuclear arsenal outnumbers that of Pakistan",
+	"I love AI! Let me put it into everything you own!",
+	"I love making my products worse over time!",
+	"I hate my workers",
+	"Operate at a loss to drive out local businesses!",
+	"Make healthcare unaffordable!",
+	"Don't give people insurance money after accidents!",
+	"Just sue them, the system only cares about wealth!",
+	"Off-shore all your revenue to avoid taxes",
+	"Acquire your competitors and raise prices!",
+	"Lower wages for everyone!",
+	"Restrict the media so you can't be criticized!",
+	"BIG BROTHER IS WATCHING",
+	"money money money money money",
+	"Flood your shop site with fake five-star reviews!",
+	"Pay influencers extra to run undisclosed ads on your product!",
+	"Buy a million bots to promote your product online!",
+	"If you get arrested, you'll get bailed out instantly!",
+	"To get into any college, just fund a campus building!",
+	"Tear down historical landmarks to build giant billboards!",
+	"Embezzle millions of dollars in funding!",
+	"Turn the people against each other so they never unionize!"
 ]
 
 const acceleration = 1800.0
