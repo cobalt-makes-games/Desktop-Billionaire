@@ -15,7 +15,7 @@ const speech_lines = [
 
 const acceleration = 800.0
 const friction = 0.82
-var falling: bool
+var falling: bool = true
 var last_dir = 1
 var direction = 0
 var balloon_shown = false
@@ -48,18 +48,16 @@ func animate_npc():
 func hide_balloon():
 	balloon_shown = false
 	var balloon_hide = get_tree().create_tween()
-	balloon_hide.parallel().tween_property(balloon, "position", Vector2(-0.313, 2.337), 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	balloon_hide.parallel().tween_property(balloon, "position", Vector2(-2, 18), 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	balloon_hide.parallel().tween_property(balloon, "rotation_degrees", 20, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	balloon_hide.parallel().tween_property(balloon, "scale", Vector2(0.32, 0.32), 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	balloon_hide.connect("finished", Callable(self, "_on_balloon_hidden"))
+	balloon_hide.parallel().tween_property(balloon, "scale", Vector2(0.64, 0.64), 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 func show_balloon():
 	balloon_shown = true
 	var balloon_show = get_tree().create_tween()
-	balloon_show.parallel().tween_property(balloon, "position", Vector2(3, -5), 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	balloon_show.parallel().tween_property(balloon, "position", Vector2(6, -1), 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	balloon_show.parallel().tween_property(balloon, "rotation_degrees", 0, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	balloon_show.parallel().tween_property(balloon, "scale", Vector2(1, 1), 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	balloon_show.connect("finished", Callable(self, "_on_balloon_shown"))
+	balloon_show.parallel().tween_property(balloon, "scale", Vector2(2.283, 2.283), 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 func _on_speech_interval_timeout() -> void:
 	speech_interval.wait_time = randi_range(60, 100)
