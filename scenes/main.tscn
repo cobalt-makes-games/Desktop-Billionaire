@@ -1,10 +1,158 @@
 [gd_scene format=3 uid="uid://x6se3dho2em4"]
 
 [ext_resource type="Script" uid="uid://dxv0u5xhawyxc" path="res://scripts/main.gd" id="1_o5qli"]
-[ext_resource type="PackedScene" uid="uid://dq0e436wml87q" path="res://scenes/shopkeeper.tscn" id="2_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://drpj4qky8l5ci" path="res://assets/art/shopkeeper_balloon.png" id="2_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://c5lwqoq5bllek" path="res://assets/art/shopkeeper_spritesheet.png" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://d2owakgygl7hd" path="res://scenes/shopkeeper_dialog.tscn" id="4_tefeu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yldsl"]
+atlas = ExtResource("3_tbgi4")
+region = Rect2(28, 46, 14, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_syiwf"]
+atlas = ExtResource("3_tbgi4")
+region = Rect2(0, 46, 14, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kpg71"]
+atlas = ExtResource("3_tbgi4")
+region = Rect2(14, 46, 14, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ay3y3"]
+atlas = ExtResource("3_tbgi4")
+region = Rect2(0, 23, 14, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lbdtm"]
+atlas = ExtResource("3_tbgi4")
+region = Rect2(14, 23, 14, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7iiqx"]
+atlas = ExtResource("3_tbgi4")
+region = Rect2(28, 23, 14, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvndg"]
+atlas = ExtResource("3_tbgi4")
+region = Rect2(42, 23, 14, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tep6r"]
+atlas = ExtResource("3_tbgi4")
+region = Rect2(0, 0, 14, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_63slg"]
+atlas = ExtResource("3_tbgi4")
+region = Rect2(14, 0, 14, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rri58"]
+atlas = ExtResource("3_tbgi4")
+region = Rect2(28, 0, 14, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u82fy"]
+atlas = ExtResource("3_tbgi4")
+region = Rect2(42, 0, 14, 23)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o6xl0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yldsl")
+}],
+"loop": 1,
+"name": &"balloon",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_syiwf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kpg71")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ay3y3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lbdtm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7iiqx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yvndg")
+}],
+"loop": 1,
+"name": &"left",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tep6r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_63slg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rri58")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u82fy")
+}],
+"loop": 1,
+"name": &"right",
+"speed": 4.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tipki"]
+height = 36.1
 
 [node name="Main" type="Node2D" unique_id=603743345]
 script = ExtResource("1_o5qli")
 
-[node name="CharacterBody2D" parent="." unique_id=1348105502 instance=ExtResource("2_0wfyh")]
-position = Vector2(45, 124)
+[node name="Camera2D" type="Camera2D" parent="." unique_id=885151881]
+offset = Vector2(0, -8)
+zoom = Vector2(5, 5)
+
+[node name="balloon" type="Sprite2D" parent="." unique_id=1715455735]
+position = Vector2(-0.31293696, 13.336584)
+rotation = 0.34906584
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("2_jyhfs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=680896264]
+position = Vector2(0, 11)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_o6xl0")
+animation = &"balloon"
+autoplay = "balloon"
+
+[node name="MoveInterval" type="Timer" parent="." unique_id=895991999]
+wait_time = 20.0
+autostart = true
+
+[node name="MoveDuration" type="Timer" parent="." unique_id=1836112599]
+wait_time = 2.0
+one_shot = true
+
+[node name="SpeechInterval" type="Timer" parent="." unique_id=441184922]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="ShopkeeperDialog" parent="." unique_id=1588930843 instance=ExtResource("4_tefeu")]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -20.000006)
+scale = Vector2(0.8, 0.8)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1567489564]
+position = Vector2(0, 11)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1419143435]
+visible = false
+position = Vector2(0, 2.95)
+shape = SubResource("CapsuleShape2D_tipki")
+
+[connection signal="timeout" from="MoveInterval" to="." method="_on_move_interval_timeout"]
+[connection signal="timeout" from="SpeechInterval" to="." method="_on_speech_interval_timeout"]
