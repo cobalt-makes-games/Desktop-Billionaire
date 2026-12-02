@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://drpj4qky8l5ci" path="res://assets/art/shopkeeper_balloon.png" id="2_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://c5lwqoq5bllek" path="res://assets/art/shopkeeper_spritesheet.png" id="3_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://d2owakgygl7hd" path="res://scenes/shopkeeper_dialog.tscn" id="4_tefeu"]
+[ext_resource type="AudioStream" uid="uid://cnuh8fu4ncs3j" path="res://assets/sfx/tap.wav" id="5_tbgi4"]
+[ext_resource type="AudioStream" uid="uid://bygk46k7slm0k" path="res://assets/sfx/hurt.wav" id="6_tefeu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yldsl"]
 atlas = ExtResource("3_tbgi4")
@@ -154,6 +156,14 @@ position = Vector2(0, 8)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1419143435]
 position = Vector2(0, -2.9999998)
 shape = SubResource("CapsuleShape2D_tipki")
+
+[node name="PickSound" type="AudioStreamPlayer" parent="." unique_id=536643195]
+stream = ExtResource("5_tbgi4")
+volume_db = -10.0
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=1969639790]
+stream = ExtResource("6_tefeu")
+volume_db = -10.0
 
 [connection signal="timeout" from="MoveInterval" to="." method="_on_move_interval_timeout"]
 [connection signal="timeout" from="SpeechInterval" to="." method="_on_speech_interval_timeout"]

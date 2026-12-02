@@ -7,6 +7,9 @@ extends Node2D
 @onready var dialog: Node2D = $ShopkeeperDialog
 @onready var drag_area: Area2D = $Area2D
 
+@onready var pick_sound: AudioStreamPlayer = $PickSound
+@onready var hit_sound: AudioStreamPlayer = $HitSound
+
 var swivel_timer = 0
 
 const speech_lines = [
@@ -145,7 +148,10 @@ func physics(delta):
 	window_pos.y = max(window_pos.y, 0)
 	if window_pos.y > screen_size.y - window_size.y - SCREEN_HEIGHT_BOTTOM:
 		window_pos.y = screen_size.y - window_size.y - SCREEN_HEIGHT_BOTTOM + 1
-		falling = false
+		if falling:
+			falling = false
+			if not hit_sound.playing:
+				hit_sound.play()
 		velocity.y = 0
 	else:
 		falling = true
@@ -162,12 +168,18 @@ func _on_area_input(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 			var mouse_pos = Vector2(DisplayServer.mouse_get_position())
 			var win_pos = Vector2(DisplayServer.window_get_position())
 			drag_offset = mouse_pos - win_pos
+			if not pick_sound.playing:
+				pick_sound.play()
 		else:
 			dragging = false
+			if not pick_sound.playing:
+				pick_sound.play()
 			velocity = Vector2.ZERO
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_released("click"):
 		if dragging:
 			dragging = false
+			if not pick_sound.playing:
+				pick_sound.play()
 			velocity = Vector2.ZERO
