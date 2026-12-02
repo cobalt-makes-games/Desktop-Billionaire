@@ -2,6 +2,7 @@
 
 He walks around and every now and then, he gives morally questionable business advice _​(or just says something else idk)​_.
 
+**​Made for Hack Club Playground!**
 
 
 **NOTES:**
